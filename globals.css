@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Cinzel:wght@700;900&display=swap');
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-white font-body pt-[calc(3.5rem+env(safe-area-inset-top))];background-image:radial-gradient(60% 40% at 50% 0,#e8b92318,transparent),radial-gradient(40% 30% at 90% 30%,#00f0ff10,transparent)}
+input,select,textarea{@apply bg-ink border border-white/15 rounded-md px-3 py-2 w-full focus:outline-none focus:border-neon}
+/* VIP world: gold + animation. Free stays static. */
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{from{box-shadow:0 0 12px #e8b92344}to{box-shadow:0 0 34px #e8b923aa}}
+.vip-name{background:linear-gradient(90deg,#9a6b00,#fff1a8,#e8b923,#fff1a8,#9a6b00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.vip-badge{display:inline-block;padding:1px 8px;border-radius:9999px;font-weight:800;color:#2a1d00;background:linear-gradient(90deg,#e8b923,#fff1a8,#e8b923);background-size:200% 100%;animation:shine 2.5s linear infinite}
+.vip-glow{animation:glow 2.5s ease-in-out infinite alternate}
+.vip-sheen{background:linear-gradient(110deg,transparent 30%,#fff1a855 50%,transparent 70%);background-size:200% 100%;animation:shine 4s linear infinite}
+.vip-ring{position:relative;border-radius:9999px;overflow:hidden;padding:3px}
+.vip-ring::before{content:"";position:absolute;inset:-50%;background:conic-gradient(#fff1a8,#e8b923,#7a5200,#fff1a8);animation:spin 3s linear infinite}
+.vip-ring>*{position:relative;border-radius:9999px}
+@media (prefers-reduced-motion:reduce){.vip-name,.vip-badge,.vip-glow,.vip-sheen,.vip-ring::before{animation:none}}
